@@ -1,3 +1,46 @@
+## 监控程序使用方法
+
+### 编译监控程序
+
+监控程序在[Neptunus](https://git.net9.org/wyl8899/Neptunus)项目的monitor文件夹下。
+
+- 监控程序需要`mips-sde-elf`交叉编译器，与我们使用的`mipsel-linux-gnu`不同。不能直接将Makefile中的`mips-sde-elf`改为`mipsel-linux-gnu`，因为这会导致编译错误，并且除了Makefile，Term中也调用了交叉编译器。可以在[这里](https://sourcery.mentor.com/GNUToolchain/package12725/public/mips-sde-elf/mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2)下载此交叉编译器。
+
+- 这个交叉编译器是i686的，不能在64位系统上直接运行，需要在Linux上配置32位兼容。并且，Windows的Ubuntu子系统就算配了兼容也用不了（官方不支持），所以要用虚拟机。具体地，执行以下命令：
+
+```
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get install libc6:i386 libncurses5:i386 libstdc++6:i386
+sudo apt-get install gcc-multilib g++-multilib
+```
+
+- 把这个编译器的`bin/`目录加进`$PATH`。注意：不能直接把可执行文件赋值进系统`/usr/bin/`，因为它会使用相对路径。
+
+- 执行`make ON_FPGA=y`。`ON_FPGA`一定要设，不然串口地址会错。还可以设`EN_TLB=y`来打开TLB。
+
+- 执行`mips-sde-elf-objcopy -j .text -O binary flash.img flash.bin`，将`flash.bin`写入flash。
+
+### 修改Term（终端）
+
+监控程序在[Neptunus](https://git.net9.org/wyl8899/Neptunus)项目的term文件夹下。
+
+- 执行`sudo -H pip install pyserial`安装Python2的串口模块
+
+- 修改term.py的第172行，将波特率设成相应的值（目前是9600）
+
+- 修改term.py的第187行，将`Main()`改为`Main(False)`，因为我们的板子不会打印欢迎信息
+
+### 运行
+
+- 因为Term也需要使用`mips-sde-elf`交叉编译器，所以要在虚拟机里连接串口。在虚拟机的可移动设备选项，将Linux Foundation Thinpad使用权交给虚拟机
+
+- 记得打开网页把串口模式设为直连而非CPLD
+
+- 执行`ls /dev | grep /dev/ttyACM`找出你的串口叫什么序号
+
+- 访问串口需要管理员权限，所以我们用sudo执行Term。具体地，执行`sudo -H ./term.py 上一步找出的串口名`
+
 ## 功能测试情况
 测例编号|是否实现|仿真通过|硬件通过
 --------|--------|--------|---------
