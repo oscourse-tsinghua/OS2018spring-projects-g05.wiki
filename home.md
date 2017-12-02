@@ -17,7 +17,7 @@ sudo apt-get install gcc-multilib g++-multilib
 
 - 把这个编译器的`bin/`目录加进`$PATH`。注意：不能直接把可执行文件赋值进系统`/usr/bin/`，因为它会使用相对路径。
 
-- 执行`make ON_FPGA=y`。`ON_FPGA`一定要设，不然串口地址会错。还可以设`EN_TLB=y`来打开TLB。
+- 执行`make ON_FPGA=y`。`ON_FPGA`一定要设，不然串口地址会错。还可以设`EN_TLB=y`来打开TLB，但是这个版本用到了`tlbr`和`tlbp`，我们没有实现，所以暂时跑不了。
 
 - 执行`mips-sde-elf-objcopy -j .text -O binary flash.img flash.bin`，将`flash.bin`写入flash。
 
