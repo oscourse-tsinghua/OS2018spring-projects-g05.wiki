@@ -1,4 +1,20 @@
-## U-Boot需要的指令
+## U-Boot相关
+
+### U-Boot使用方法
+
+1. 编辑`configs/mipsel-linux-gnu`配置：`CONFIG_BAUDRATE` 置为串口波特率（9600），`CONFIG_DEBUG_UART_CLOCK` 置为串口时钟频率（25000000）；
+
+2. 使用`mipsel-linux-gnu`工具链编译，如下
+
+```
+export CROSS_COMPILE=mipsel-linux-gnu-
+make naivemips_thinpad_defconfig
+make all
+```
+
+`u-boot`为产生的ELF文件。
+
+### U-Boot需要的指令
 
 - add
 - addiu
