@@ -2,8 +2,7 @@
 
 ### U-Boot使用方法
 
-1. 编辑`configs/mipsel-linux-gnu`配置：`CONFIG_BAUDRATE` 置为串口波特率（9600），`CONFIG_DEBUG_UART_CLOCK` 置为串口时钟频率（25000000）；
-
+1. 编辑`configs/mipsel-linux-gnu`配置：`CONFIG_BAUDRATE` 置为串口波特率（9600），`CONFIG_DEBUG_UART_CLOCK` 置为串口时钟频率（25000000）。没找到以太网的相关设置，目前需要按u-boot的说明（那份中文移植说明的）改devctrl中的地址。
 2. 使用`mipsel-linux-gnu`工具链编译，如下
 
 ```
