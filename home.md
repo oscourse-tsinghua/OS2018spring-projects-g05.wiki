@@ -21,7 +21,8 @@ make all
 2. 运行u-boot。有一些默认设置需要注意，这些设置在u-boot中称为环境变量，可以通过`printenv 环境变量名`命令查看，或通过`setenv 环境变量名 环境变量值`修改。这些设置包括：`ipaddr`表示实验板的IP地址，默认是192.168.1.60；`serverip`表示TFTP服务器的IP地址，默认是192.168.1.30，**请将笔记本电脑与实验板相连的网卡设为此IP，或将此环境变量设为笔记本电脑该网卡的IP**；`bootfile`表示需要被boot的镜像文件名，没有默认值，**需要手动设置**。
 3. 下载并安装[Windows下的TFTP服务端](http://tftpd32.jounin.net/)，设置好你要用于文件共享的文件夹。
 4. 编译μCore。将**专用于u-boot的镜像**`obj/ucore.ub`复制到共享文件夹下。**注意：为了编译`ucore.ub`，μCore的Makefile已做了修改，请使用更改后的版本。此外，编译此版本需要安装依赖`mkimage`，安装方法：`sudo apt-get install u-boot-tools`。**
-5. 在u-boot中运行`tftpboot`。
+5. 在u-boot中运行`tftpboot`，此命令会下载镜像，并将其加载到内存。
+6. 在u-boot中运行`bootm`，进行boot。
 
 ### U-Boot需要的指令
 
