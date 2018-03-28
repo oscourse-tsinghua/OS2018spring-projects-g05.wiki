@@ -2,6 +2,10 @@
 
 适用于nCore的U-Boot已移动到[此repo](https://github.com/roastduck/u-boot-naivemips)，相关文档见[此Wiki](https://github.com/roastduck/u-boot-naivemips/wiki)。
 
+## μCore相关
+
+适用于nCore的μCore已移动到[此repo](https://github.com/roastduck/ucore-thumips)。
+
 ## 监控程序使用方法
 
 ### 编译监控程序
