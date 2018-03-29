@@ -6,6 +6,10 @@
 
 适用于nCore的μCore已移动到[此repo](https://github.com/roastduck/ucore-thumips)。
 
+## μCore+相关
+
+请使用[此repo](https://github.com/roastduck/ucore_plus)。
+
 ## 监控程序使用方法
 
 ### 编译监控程序
