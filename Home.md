@@ -1,3 +1,44 @@
+## Linux相关
+
+下载Linux v4.15 
+
+```sh
+git clone git@github.com:torvalds/linux.git
+git reset --hard v4.15
+```
+
+编译
+
+```sh
+# 可用 ARCH=mips make help 查看编译选项（此处不要忘记ARCH，否则看到的是不一样的帮助）
+ARCH=mips make loongson1b_defconfig
+ARCH=mips make config # 或 ARCH=mips make nconfig 等
+# 修改如下选项：
+# System type
+# > 1. Generic board-agnostic MIPS kernel (MIPS_GENERIC)
+#
+# Cross-compiler tool prefix (CROSS_COMPILE) [mipsel-linux-gnu-]
+```
+
+若需要编译成U-Boot镜像，使用`make uImage`，镜像会生成于`arch/mips/boot`。
+
+运行
+
+```sh
+qemu-system-mipsel -kernel vmlinux
+```
+
+若需要调试，首先安装`gdb-multiarch`，然后
+
+```sh
+qemu-system-mipsel -kernel vmlinux -s -S
+# 打开另一个终端
+gdb-multiarch
+(gdb) set arch mips
+(gdb) target remote :1234
+# 可以使用 layout asm 或者 layout regs 方便调试（使用layout后需要focus CMD将焦点重新置于命令窗口）
+```
+
 ## U-Boot相关
 
 适用于nCore的U-Boot已移动到[此repo](https://github.com/roastduck/u-boot-naivemips)，相关文档见[此Wiki](https://github.com/roastduck/u-boot-naivemips/wiki)。
