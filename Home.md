@@ -33,7 +33,7 @@ qemu-system-mipsel -kernel vmlinux
 ```sh
 qemu-system-mipsel -kernel vmlinux -s -S
 # 打开另一个终端
-gdb-multiarch
+gdb-multiarch vmlinux
 (gdb) set arch mips
 (gdb) target remote :1234
 # 可以使用 layout asm 或者 layout regs 方便调试（使用layout后需要focus CMD将焦点重新置于命令窗口）
