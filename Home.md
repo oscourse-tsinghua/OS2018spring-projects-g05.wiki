@@ -18,9 +18,10 @@ ARCH=mips make config # 或 ARCH=mips make nconfig 等
 # > 1. Generic board-agnostic MIPS kernel (MIPS_GENERIC)
 #
 # Cross-compiler tool prefix (CROSS_COMPILE) [mipsel-linux-gnu-]
+ARCH=mips make all
 ```
 
-若需要编译成U-Boot镜像，使用`make uImage`，镜像会生成于`arch/mips/boot`。
+若需要编译成U-Boot镜像，使用`ARCH=mips make uImage`，镜像会生成于`arch/mips/boot`。
 
 运行
 
