@@ -11,12 +11,9 @@ git reset --hard v4.15
 
 ```sh
 # 可用 ARCH=mips make help 查看编译选项（此处不要忘记ARCH，否则看到的是不一样的帮助）
-ARCH=mips make loongson1b_defconfig
+ARCH=mips make malta_defconfig # 因为qemu仿真的是malta
 ARCH=mips make config # 或 ARCH=mips make nconfig 等
 # 修改如下选项：
-# System type
-# > 1. Generic board-agnostic MIPS kernel (MIPS_GENERIC)
-#
 # Cross-compiler tool prefix (CROSS_COMPILE) [mipsel-linux-gnu-]
 ARCH=mips make all
 ```
@@ -26,7 +23,7 @@ ARCH=mips make all
 运行
 
 ```sh
-qemu-system-mipsel -kernel vmlinux
+qemu-system-mipsel -kernel vmlinux -serial mon:stdio -append "console=ttyS0 console=tty0"
 ```
 
 若需要调试，首先安装`gdb-multiarch`，然后
