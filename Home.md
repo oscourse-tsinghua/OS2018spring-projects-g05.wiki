@@ -1,13 +1,13 @@
 ## Linux相关
 
-下载Linux v4.15 
+### 下载Linux v4.15 
 
 ```sh
 git clone git@github.com:torvalds/linux.git
 git reset --hard v4.15
 ```
 
-编译
+### 编译
 
 ```sh
 # 可用 ARCH=mips make help 查看编译选项（此处不要忘记ARCH，否则看到的是不一样的帮助）
@@ -20,16 +20,40 @@ ARCH=mips make all
 
 若需要编译成U-Boot镜像，使用`ARCH=mips make uImage`，镜像会生成于`arch/mips/boot`。
 
-运行
+### 编译用户态程序BusyBox
+
+到[BusyBox网站](http://www.busybox.net/)下载BusyBox 1.28.2，编译：
 
 ```sh
-qemu-system-mipsel -kernel vmlinux -serial mon:stdio -append "console=ttyS0 console=tty0"
+make defconfig
+make menuconfig
+# 选以下两个选项
+# 1. Busybox Settings -> Build Options -> Build BusyBox as a static binary
+# 2. 交叉编译器名字
+make
+```
+
+然后生成文件系统镜像
+
+```sh
+dd if=/dev/zero of=rootfs.img bs=4096 count=1024
+mkfs.ext3 rootfs.img
+mkdir _install
+sudo mount -o loop rootfs.img _install # 注意：mount 之后 _install 所有者会变成 root
+sudo make install # make install 实则是把文件复制到_install文件夹中
+sudo umount _install
+```
+
+### 运行
+
+```sh
+qemu-system-mipsel -kernel vmlinux -serial mon:stdio -nographic -append "console=ttyS0 root=/dev/sda init=/bin/sh" path/to/rootfs.img
 ```
 
 若需要调试，首先安装`gdb-multiarch`，然后
 
 ```sh
-qemu-system-mipsel -kernel vmlinux -s -S
+qemu-system-mipsel -kernel vmlinux -serial mon:stdio -nographic -append "console=ttyS0 root=/dev/sda init=/bin/sh" path/to/rootfs.img -s -S
 # 打开另一个终端
 gdb-multiarch vmlinux
 (gdb) set arch mips
