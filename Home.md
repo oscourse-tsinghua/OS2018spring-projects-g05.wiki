@@ -1,3 +1,10 @@
+## 写龙芯开发板Flash的参考方法
+
+1. 安装ExtraPuTTy。ExtraPuTTy相当于一个PuTTy的插件，需要在电脑里已有PuTTy的情况下使用。安装后ExtraPuTTy如果找不到PuTTy，需要手动选择路径。不建议使用官方建议的ECOM串口助手，因为可能有病毒；
+2. 用Vivado将`lab_environment_v1.00\flash_programmer\programmer_by_uart\programmer_by_uart.bit`烧入FPGA；
+3. 打开ExtraPuTTy，波特率设为230400，并**将Serial选项中的Flow Control设为XON/XOFF**；
+4. 按reset，然后在串口中键入"x"，最后在上方菜单中选择 File Transfer -> Xmodem 进行传输。
+
 ## Linux相关
 
 ### 下载Linux v4.15 
