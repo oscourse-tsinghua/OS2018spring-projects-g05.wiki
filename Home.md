@@ -7,6 +7,8 @@
 
 ## Linux相关
 
+**以下是编译Linux的理想情况（最终目标）。关于目前在开发板上运行Linux的办法，请先读完这部分，然后读下面“在开发板上运行Linux”一节**
+
 ### 下载Linux v4.15 
 
 ```sh
@@ -67,6 +69,16 @@ gdb-multiarch vmlinux
 (gdb) target remote :1234
 # 可以使用 layout asm 或者 layout regs 方便调试（使用layout后需要focus CMD将焦点重新置于命令窗口）
 ```
+
+### 在开发板上运行Linux
+
+1. 目前先使用[这个Linux](https://git.net9.org/shanker/linux-naivemips)；
+
+2. 默认配置选用`ARCH=mips make thinpad_defconfig`。然后更改交叉编译器，还要更改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；
+
+3. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
+
+4. 用U-boot来启动。执行`bootm`前，先执行`setenv bootargs "console=ttyS0 earlyprintk"`设置内核参数。
 
 ## U-Boot相关
 
