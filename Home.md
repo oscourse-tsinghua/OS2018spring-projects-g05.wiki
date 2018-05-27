@@ -80,6 +80,11 @@ gdb-multiarch vmlinux
 
 4. 用U-boot来启动。执行`bootm`前，先执行`setenv bootargs "console=ttyS0 earlyprintk"`设置内核参数。
 
+### 附1：让Kernel panic报详细的错误信息
+
+1. 编辑arch/mips/Kconfig，添加`select HAVE_DEBUG_BUGVERBOSE`；
+2. 执行`ARCH=mips make nconfig`，会发现Kernel hacking里`DEBUG_BUGVERBOSE`变成y了。保存并重新编译即可。
+
 ## U-Boot相关
 
 适用于nCore的U-Boot已移动到[此repo](https://github.com/roastduck/u-boot-naivemips)，相关文档见[此Wiki](https://github.com/roastduck/u-boot-naivemips/wiki)。
