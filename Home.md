@@ -85,6 +85,10 @@ gdb-multiarch vmlinux
 1. 编辑arch/mips/Kconfig，添加`select HAVE_DEBUG_BUGVERBOSE`；
 2. 执行`ARCH=mips make nconfig`，会发现Kernel hacking里`DEBUG_BUGVERBOSE`变成y了。保存并重新编译即可。
 
+### 附2：输出调试
+
+使用`pr_notice`进行输出调试，用法与`printf`相同。（`printk`的用法不一样）
+
 ## U-Boot相关
 
 适用于nCore的U-Boot已移动到[此repo](https://github.com/roastduck/u-boot-naivemips)，相关文档见[此Wiki](https://github.com/roastduck/u-boot-naivemips/wiki)。
