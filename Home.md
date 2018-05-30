@@ -74,11 +74,15 @@ gdb-multiarch vmlinux
 
 1. 目前先使用[这个Linux](https://git.net9.org/shanker/linux-naivemips)；
 
-2. 默认配置选用`ARCH=mips make thinpad_defconfig`。然后更改交叉编译器，还要更改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；
+2. 编辑`arch/mips/boot/dts/thinpad/naivemips-thinpad.dts`，更改串口中断号、总内存、时钟频率；
 
-3. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
+3. 默认配置选用`ARCH=mips make thinpad_defconfig`；
 
-4. 用U-boot来启动。执行`bootm`前，先执行`setenv bootargs "console=ttyS0 earlyprintk"`设置内核参数。
+5. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24MHz`（不然对于我们的龟速SoC太快）；
+
+6. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
+
+7. 用U-boot来启动。如果想设置内核参数，可以使用`setenv bootargs`命令。
 
 ### 附1：让Kernel panic报详细的错误信息
 
