@@ -74,9 +74,11 @@ gdb-multiarch vmlinux
 
 1. 目前先使用[这个Linux](https://git.net9.org/shanker/linux-naivemips)；
 
-2. 编辑`arch/mips/boot/dts/thinpad/naivemips-thinpad.dts`，更改串口中断号、总内存、时钟频率；
+2. 编辑`arch/mips/boot/dts/thinpad/naivemips-thinpad.dts`，更改串口中断号、总内存、时钟频率等，其中串口的时钟频率设为波特率*16；
 
-3. 默认配置选用`ARCH=mips make thinpad_defconfig`；
+3. 把`drivers/tty/serial/naivemips-uart.c`中的波特率都从115200改成9600；
+
+4. 默认配置选用`ARCH=mips make thinpad_defconfig`；
 
 5. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24MHz`（不然对于我们的龟速SoC太快）；
 
