@@ -76,7 +76,7 @@ gdb-multiarch vmlinux
 
 2. 编辑`arch/mips/boot/dts/thinpad/naivemips-thinpad.dts`，更改串口中断号、总内存、时钟频率等，其中串口的时钟频率设为波特率*16；
 
-3. 把`drivers/tty/serial/naivemips-uart.c`中的波特率都从115200改成9600；
+3. 把`drivers/tty/serial/naivemips-uart.c`中的波特率都从115200改成9600，时钟改为9600*16；
 
 4. 默认配置选用`ARCH=mips make thinpad_defconfig`；
 
