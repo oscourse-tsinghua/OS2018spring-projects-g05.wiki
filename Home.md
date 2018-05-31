@@ -78,13 +78,15 @@ gdb-multiarch vmlinux
 
 3. 把`drivers/tty/serial/naivemips-uart.c`中的波特率都从115200改成9600，时钟改为9600*16；
 
-4. 默认配置选用`ARCH=mips make thinpad_defconfig`；
+4. `mkdir busybox/dev`（因为git不存空文件夹）
 
-5. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24MHz`（不然对于我们的龟速SoC太快）；
+5. 默认配置选用`ARCH=mips make thinpad_defconfig`；
 
-6. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
+6. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24MHz`（不然对于我们的龟速SoC太快）；
 
-7. 用U-boot来启动。如果想设置内核参数，可以使用`setenv bootargs`命令。
+7. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
+
+8. 用U-boot来启动。如果想设置内核参数，可以使用`setenv bootargs`命令。
 
 ### 附1：让Kernel panic报详细的错误信息
 
