@@ -86,7 +86,7 @@ gdb-multiarch vmlinux
 
 7. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
 
-8. 用U-boot来启动。如果想设置内核参数，可以使用`setenv bootargs`命令。
+8. 用U-boot来启动。如果想设置内核参数，**不要**使用`setenv bootargs`命令，此命令出于不明原因不起作用，请在`ARCH=mips make nconfig`中设Kernel hacking -> Built-in kernel command line。
 
 ### 附1：让Kernel panic报详细的错误信息
 
