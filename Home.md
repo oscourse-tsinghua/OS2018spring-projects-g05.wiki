@@ -72,7 +72,7 @@ gdb-multiarch vmlinux
 
 ### 在开发板上运行Linux
 
-1. 目前先使用[这个Linux](https://git.net9.org/shanker/linux-naivemips)；
+1. 目前先使用[这个Linux](https://github.com/roastduck/linux)，`naivemips`分支为单核、`naivemips-mp`分支为多核；
 
 2. 编辑`arch/mips/boot/dts/thinpad/naivemips-thinpad.dts`，更改串口中断号、总内存、时钟频率等，其中串口的时钟频率设为波特率*16；
 
@@ -82,7 +82,7 @@ gdb-multiarch vmlinux
 
 5. 默认配置选用`ARCH=mips make thinpad_defconfig`；
 
-6. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24Hz`（不然对于我们的龟速SoC太快）；
+6. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24Hz`（不然对于我们的龟速SoC太快）；d.若为多核，将`Kernel type -> Multi-Processing support`打开；
 
 7. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
 
