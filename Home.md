@@ -82,7 +82,7 @@ gdb-multiarch vmlinux
 
 5. 默认配置选用`ARCH=mips make thinpad_defconfig`；
 
-6. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24Hz`（不然对于我们的龟速SoC太快）；d.若为多核，将`Kernel type -> Multi-Processing support`打开；
+6. 执行`ARCH=mips make nconfig`更改设置：a.交叉编译器；b.改`Machine selection -> Machine type`为`Thinpad-NG`（对，不是`NSCSCC`，`Thinpad-NG`里用的是我们想要的串口驱动）；c.`Kernel type -> Timer frequency`改为`24Hz`（不然对于我们的龟速SoC太快）；d.若为多核，将`Kernel type -> Multi-Processing support`打开；e.若需要打开浮点数相关功能，在`arch/mips/include/asm/mach-thinpad/cpu-feature-overrides.h` 中加入`#define cpu_has_fpu 1`即可
 
 7. 执行`ARCH=mips make all`和`ARCH=mips make uImage`编译出U-boot使用的镜像；
 
