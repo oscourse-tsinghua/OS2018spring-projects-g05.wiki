@@ -7,16 +7,16 @@
 
 ## Linux相关
 
-**以下是编译Linux的理想情况（最终目标）。关于目前在开发板上运行Linux的办法，请先读完这部分，然后读下面“在开发板上运行Linux”一节**
+### 在QEMU中运行Linux
 
-### 下载Linux v4.15 
+#### 下载Linux v4.15 
 
 ```sh
 git clone git@github.com:torvalds/linux.git
 git reset --hard v4.15
 ```
 
-### 编译
+#### 编译
 
 ```sh
 # 可用 ARCH=mips make help 查看编译选项（此处不要忘记ARCH，否则看到的是不一样的帮助）
@@ -29,7 +29,7 @@ ARCH=mips make all
 
 若需要编译成U-Boot镜像，使用`ARCH=mips make uImage`，镜像会生成于`arch/mips/boot`。
 
-### 编译用户态程序BusyBox
+#### 编译用户态程序BusyBox
 
 到[BusyBox网站](http://www.busybox.net/)下载BusyBox 1.28.2，编译：
 
@@ -53,7 +53,7 @@ sudo make install # make install 实则是把文件复制到_install文件夹中
 sudo umount _install
 ```
 
-### 运行
+#### 运行
 
 ```sh
 qemu-system-mipsel -kernel vmlinux -serial mon:stdio -nographic -append "console=ttyS0 root=/dev/sda init=/bin/sh" path/to/rootfs.img
@@ -72,7 +72,7 @@ gdb-multiarch vmlinux
 
 ### 在开发板上运行Linux
 
-1. 目前先使用[这个Linux](https://github.com/roastduck/linux)，`naivemips`分支为单核、`naivemips-mp`分支为多核；
+1. 目前先使用[这个Linux](https://github.com/roastduck/linux)的`naivemips`分支；
 
 2. 编辑`arch/mips/boot/dts/thinpad/naivemips-thinpad.dts`，更改串口中断号、总内存、时钟频率等，其中串口的时钟频率设为波特率*16；
 
